@@ -1,0 +1,9 @@
+metadata_path("./appstore/metadata")
+screenshots_path("./fastlane/screenshots")
+overwrite_screenshots(true)
+submit_for_review(true)
+automatic_release(true)
+force(true)
+run_precheck_before_submit(true)
+precheck_default_rule_level(:warn)
+

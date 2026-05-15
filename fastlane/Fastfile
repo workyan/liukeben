@@ -1,0 +1,122 @@
+default_platform(:ios)
+
+platform :ios do
+  def required_env!(key)
+    value = ENV[key]
+    UI.user_error!("Missing required environment variable: #{key}") if value.to_s.empty?
+    value
+  end
+
+  def asc_api_key!
+    app_store_connect_api_key(
+      key_id: required_env!("APP_STORE_CONNECT_KEY_ID"),
+      issuer_id: required_env!("APP_STORE_CONNECT_ISSUER_ID"),
+      key_filepath: required_env!("APP_STORE_CONNECT_API_KEY_PATH"),
+      duration: 1200,
+      in_house: false
+    )
+  end
+
+  def app_review_information_payload
+    {
+      first_name: required_env!("APP_REVIEW_FIRST_NAME"),
+      last_name: required_env!("APP_REVIEW_LAST_NAME"),
+      phone_number: required_env!("APP_REVIEW_PHONE_NUMBER"),
+      email_address: required_env!("APP_REVIEW_EMAIL"),
+      demo_user: "",
+      demo_password: "",
+      notes: ENV["APP_REVIEW_NOTES"].to_s
+    }
+  end
+
+  def submission_information_payload
+    {
+      add_id_info_uses_idfa: false,
+      add_id_info_serves_ads: false,
+      add_id_info_tracks_install: false,
+      add_id_info_tracks_action: false,
+      add_id_info_limits_tracking: false,
+      add_id_info_tracks_data: false,
+      add_id_info_combines_data: false,
+      content_rights_has_rights: true,
+      export_compliance_uses_encryption: false
+    }
+  end
+
+  def stage_screenshots
+    require "fileutils"
+
+    destination_root = File.expand_path("screenshots/zh-Hans", __dir__)
+    source_glob = File.expand_path("../appstore/final-screenshots/**/*.{png,jpg,jpeg}", __dir__)
+
+    FileUtils.rm_rf(File.expand_path("screenshots", __dir__))
+    FileUtils.mkdir_p(destination_root)
+
+    Dir.glob(source_glob).sort.each do |source|
+      FileUtils.cp(source, File.join(destination_root, File.basename(source)))
+    end
+
+    staged = Dir.glob(File.join(destination_root, "*")).sort
+    UI.user_error!("No screenshots found under appstore/final-screenshots") if staged.empty?
+
+    UI.message("Staged #{staged.size} screenshots for deliver")
+  end
+
+  def built_ipa_path!
+    ipa = Dir.glob(File.expand_path("../build/ios/ipa/*.ipa", __dir__)).sort.last
+    UI.user_error!("IPA not found under build/ios/ipa") if ipa.to_s.empty?
+    ipa
+  end
+
+  desc "Build the Flutter iOS app, upload metadata/screenshots/binary, then submit for review"
+  lane :release do
+    api_key = asc_api_key!
+
+    sh("flutter pub get")
+    sh("cd ios && pod install")
+    stage_screenshots
+    sh("flutter build ipa --release --export-method app-store")
+
+    deliver(
+      api_key: api_key,
+      ipa: built_ipa_path!,
+      app_identifier: "com.liukeben.liukeben",
+      metadata_path: "./appstore/metadata",
+      screenshots_path: "./fastlane/screenshots",
+      app_review_information: app_review_information_payload,
+      submission_information: submission_information_payload,
+      overwrite_screenshots: true,
+      submit_for_review: true,
+      automatic_release: true,
+      force: true,
+      skip_binary_upload: false,
+      skip_metadata: false,
+      skip_screenshots: false,
+      precheck_include_in_app_purchases: false
+    )
+  end
+
+  desc "Upload metadata and screenshots only"
+  lane :metadata_only do
+    api_key = asc_api_key!
+
+    stage_screenshots
+
+    deliver(
+      api_key: api_key,
+      app_identifier: "com.liukeben.liukeben",
+      metadata_path: "./appstore/metadata",
+      screenshots_path: "./fastlane/screenshots",
+      app_review_information: app_review_information_payload,
+      submission_information: submission_information_payload,
+      overwrite_screenshots: true,
+      submit_for_review: false,
+      force: true,
+      skip_binary_upload: true,
+      skip_metadata: false,
+      skip_screenshots: false,
+      precheck_include_in_app_purchases: false
+    )
+  end
+end
+
