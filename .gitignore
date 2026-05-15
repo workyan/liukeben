@@ -1,0 +1,19 @@
+.DS_Store
+.idea/
+.vscode/
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub/
+.pub-cache/
+build/
+
+# Flutter / Xcode generated
+ios/Flutter/ephemeral/
+ios/Pods/
+
+# Node / Next generated
+appstore/screenshots-generator/.next/
+appstore/screenshots-generator/node_modules/
+

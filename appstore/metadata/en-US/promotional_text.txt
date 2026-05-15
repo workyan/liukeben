@@ -1,0 +1,1 @@
+A lightweight booking and client follow-up app for small beauty studios. Keep appointments, package cards, stored value, and revisit reminders in one place.

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>留客本 | 官方页面</title>
+    <meta
+      name="description"
+      content="留客本是面向美甲、美睫、纹绣、皮肤管理工作室的轻量经营工具。"
+    />
+    <style>
+      :root {
+        --bg: #fff8f3;
+        --card: rgba(255, 255, 255, 0.82);
+        --text: #432d28;
+        --muted: #7a625c;
+        --line: rgba(90, 64, 58, 0.12);
+        --primary: #f36c63;
+        --secondary: #ffb08a;
+        --shadow: 0 24px 60px rgba(161, 88, 73, 0.16);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC",
+          sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at top left, rgba(255, 176, 138, 0.42), transparent 32%),
+          radial-gradient(circle at top right, rgba(243, 108, 99, 0.24), transparent 24%),
+          linear-gradient(180deg, #fffaf6 0%, var(--bg) 100%);
+      }
+
+      main {
+        width: min(960px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 56px 0 72px;
+      }
+
+      .hero,
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 28px;
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(16px);
+      }
+
+      .hero {
+        padding: 40px 28px;
+      }
+
+      .badge {
+        display: inline-flex;
+        padding: 8px 14px;
+        border-radius: 999px;
+        background: rgba(243, 108, 99, 0.12);
+        color: var(--primary);
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+      }
+
+      h1 {
+        margin: 18px 0 12px;
+        font-size: clamp(34px, 7vw, 64px);
+        line-height: 1;
+      }
+
+      .subtitle {
+        margin: 0;
+        font-size: 18px;
+        color: var(--muted);
+        line-height: 1.7;
+        max-width: 640px;
+      }
+
+      .links {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 18px;
+        margin-top: 28px;
+      }
+
+      .card {
+        padding: 22px;
+      }
+
+      .card h2 {
+        margin: 0 0 10px;
+        font-size: 22px;
+      }
+
+      .card p {
+        margin: 0 0 18px;
+        color: var(--muted);
+        line-height: 1.7;
+      }
+
+      a.action {
+        color: var(--text);
+        text-decoration: none;
+        font-weight: 700;
+      }
+
+      .pillars {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 14px;
+        margin-top: 28px;
+      }
+
+      .pillar {
+        padding: 18px;
+        border-radius: 22px;
+        background: rgba(255, 255, 255, 0.68);
+        border: 1px solid var(--line);
+      }
+
+      .pillar strong {
+        display: block;
+        font-size: 18px;
+        margin-bottom: 8px;
+      }
+
+      .pillar span {
+        color: var(--muted);
+        line-height: 1.6;
+        font-size: 14px;
+      }
+
+      footer {
+        margin-top: 26px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="hero">
+        <span class="badge">留客本 RetainBook</span>
+        <h1>预约不乱，次卡不漏，客户不丢。</h1>
+        <p class="subtitle">
+          留客本是一款面向美甲、美睫、纹绣、皮肤管理工作室的小型经营工具，
+          帮助店主在手机上完成预约排班、客户管理、次卡储值与回访提醒。
+        </p>
+      </section>
+
+      <section class="links">
+        <article class="card">
+          <h2>隐私政策</h2>
+          <p>查看留客本如何处理设备内数据、通知权限与用户反馈信息。</p>
+          <a class="action" href="./privacy-policy/">打开隐私政策</a>
+        </article>
+        <article class="card">
+          <h2>支持页面</h2>
+          <p>获取常见问题、反馈渠道与 App 使用支持信息。</p>
+          <a class="action" href="./support/">打开支持页面</a>
+        </article>
+      </section>
+
+      <section class="pillars">
+        <div class="pillar">
+          <strong>预约日历</strong>
+          <span>快速查看每日安排，减少撞档和漏约。</span>
+        </div>
+        <div class="pillar">
+          <strong>次卡储值</strong>
+          <span>清楚记录剩余次数、余额和到期提醒。</span>
+        </div>
+        <div class="pillar">
+          <strong>回访提醒</strong>
+          <span>按项目周期生成待回访名单，提升复购。</span>
+        </div>
+      </section>
+
+      <footer>Copyright © 2026 留客本</footer>
+    </main>
+  </body>
+  </html>

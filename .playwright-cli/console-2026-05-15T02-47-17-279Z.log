@@ -1,0 +1,4 @@
+[   13075ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://127.0.0.1:3401/_next/static/chunks/node_modules_next_dist_115brz8._.js:2477
+[   13204ms] [LOG] [HMR] connected @ http://127.0.0.1:3401/_next/static/chunks/node_modules_next_dist_115brz8._.js:2477
+[   13342ms] [LOG] [Fast Refresh] rebuilding @ http://127.0.0.1:3401/_next/static/chunks/node_modules_next_dist_115brz8._.js:2477
+[   13385ms] [LOG] [Fast Refresh] done in 149ms @ http://127.0.0.1:3401/_next/static/chunks/node_modules_next_dist_115brz8._.js:2477

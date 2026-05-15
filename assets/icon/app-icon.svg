@@ -1,0 +1,27 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="512" y1="0" x2="512" y2="1024" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F36C63"/>
+      <stop offset="1" stop-color="#FFB08A"/>
+    </linearGradient>
+    <filter id="shadow" x="140" y="120" width="760" height="840" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="24"/>
+    </filter>
+  </defs>
+  <rect width="1024" height="1024" rx="232" fill="url(#bg)"/>
+  <circle cx="420" cy="340" r="250" fill="white" fill-opacity="0.12"/>
+  <circle cx="760" cy="760" r="240" fill="white" fill-opacity="0.08"/>
+  <g filter="url(#shadow)">
+    <rect x="230" y="190" width="564" height="644" rx="132" fill="#67342B" fill-opacity="0.26"/>
+  </g>
+  <rect x="214" y="168" width="596" height="642" rx="144" fill="#FFF8F3"/>
+  <rect x="258" y="230" width="508" height="66" rx="32" fill="#F36C63" fill-opacity="0.14"/>
+  <rect x="276" y="246" width="56" height="34" rx="17" fill="#F36C63"/>
+  <rect x="350" y="246" width="356" height="34" rx="17" fill="#F36C63" fill-opacity="0.52"/>
+  <rect x="316" y="356" width="386" height="308" rx="84" fill="#F36C63"/>
+  <path d="M396 512L476 594L622 434" stroke="#FFF8F3" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="300" y="714" width="226" height="28" rx="14" fill="#F36C63" fill-opacity="0.38"/>
+  <rect x="300" y="762" width="344" height="28" rx="14" fill="#F36C63" fill-opacity="0.26"/>
+  <path d="M858 168L878 216L926 236L878 256L858 304L838 256L790 236L838 216L858 168Z" fill="#FFF8F3" fill-opacity="0.92"/>
+  <path d="M756 126L766 152L792 162L766 172L756 198L746 172L720 162L746 152L756 126Z" fill="#FFF8F3" fill-opacity="0.76"/>
+</svg>

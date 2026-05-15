@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>留客本支持页面</title>
+    <meta name="description" content="留客本 App 支持页面" />
+    <style>
+      :root {
+        --bg: #fffaf6;
+        --surface: rgba(255, 255, 255, 0.9);
+        --text: #432d28;
+        --muted: #6f5b56;
+        --line: rgba(90, 64, 58, 0.12);
+        --primary: #f36c63;
+        --secondary: #ffb08a;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC",
+          sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at top left, rgba(255, 176, 138, 0.34), transparent 28%),
+          linear-gradient(180deg, #fffdfb 0%, var(--bg) 100%);
+      }
+
+      main {
+        width: min(920px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 40px 0 72px;
+      }
+
+      .hero,
+      .panel {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 28px;
+        box-shadow: 0 18px 44px rgba(161, 88, 73, 0.12);
+      }
+
+      .hero {
+        padding: 32px 24px;
+        margin-bottom: 20px;
+      }
+
+      .hero h1 {
+        margin: 0 0 10px;
+        font-size: clamp(32px, 7vw, 52px);
+      }
+
+      .hero p,
+      .panel p,
+      .panel li {
+        color: var(--muted);
+        line-height: 1.8;
+        font-size: 16px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 18px;
+      }
+
+      .panel {
+        padding: 22px;
+      }
+
+      .panel h2 {
+        margin: 0 0 12px;
+        font-size: 22px;
+      }
+
+      ul {
+        padding-left: 20px;
+        margin: 0;
+      }
+
+      a {
+        color: var(--primary);
+      }
+
+      .cta {
+        display: inline-block;
+        margin-top: 12px;
+        padding: 12px 18px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        color: #fff;
+        text-decoration: none;
+        font-weight: 700;
+      }
+
+      .back {
+        display: inline-block;
+        margin-bottom: 14px;
+        font-weight: 700;
+        text-decoration: none;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="hero">
+        <a class="back" href="../">返回官方页面</a>
+        <h1>留客本支持页面</h1>
+        <p>
+          留客本用于帮助美甲、美睫、纹绣、皮肤管理工作室完成预约排班、
+          次卡储值记录和客户回访提醒。若在使用中遇到问题，可通过本页面获取帮助。
+        </p>
+      </section>
+
+      <section class="grid">
+        <article class="panel">
+          <h2>常见支持内容</h2>
+          <ul>
+            <li>预约记录与客户档案使用问题</li>
+            <li>次卡、储值、回访提醒功能说明</li>
+            <li>版本问题反馈与功能建议</li>
+          </ul>
+        </article>
+
+        <article class="panel">
+          <h2>反馈渠道</h2>
+          <p>
+            当前优先通过 GitHub Issues 接收问题反馈与建议。提交时建议附上设备型号、
+            iOS 版本、App 版本、问题现象和复现步骤。
+          </p>
+          <a class="cta" href="https://github.com/workyan/liukeben/issues">提交问题反馈</a>
+        </article>
+
+        <article class="panel">
+          <h2>隐私相关</h2>
+          <p>
+            如需查看数据处理方式、权限用途与隐私说明，请访问隐私政策页面。
+          </p>
+          <a href="../privacy-policy/">查看隐私政策</a>
+        </article>
+      </section>
+    </main>
+  </body>
+  </html>
