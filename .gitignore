@@ -2,6 +2,7 @@
 .idea/
 .vscode/
 .dart_tool/
+.playwright-cli/
 .flutter-plugins
 .flutter-plugins-dependencies
 .packages
@@ -16,4 +17,4 @@ ios/Pods/
 # Node / Next generated
 appstore/screenshots-generator/.next/
 appstore/screenshots-generator/node_modules/
-
+appstore/screenshots-generator/
