@@ -1297,19 +1297,13 @@ class _CustomersPageState extends State<CustomersPage> {
                   onChanged: (value) => setState(() => _query = value),
                 ),
                 const SizedBox(height: 18),
-                FeaturePoster(
-                  title: state.isDemoData ? '当前含演示数据' : '客户都在一处',
-                  items: state.isDemoData
-                      ? const [
-                          '设置页可以一键清空演示数据，切换为真实使用状态',
-                          '新增客户后，预约、回访、到店记录都会落到正式数据',
-                          '所有数据都会保存在本机，重启后不会丢失',
-                        ]
-                      : const [
-                          '偏好、备注、生日、联系方式集中保存',
-                          '下次预约和最近动作会随着操作实时变化',
-                          '次卡、储值、回访状态不再分散在微信和表格',
-                        ],
+                const FeaturePoster(
+                  title: '客户都在一处',
+                  items: [
+                    '偏好、备注、生日、联系方式集中保存',
+                    '下次预约和最近动作会随着操作实时变化',
+                    '次卡、储值、回访状态不再分散在微信和表格',
+                  ],
                 ),
                 const SizedBox(height: 24),
                 const SectionHeader(title: '客户列表'),
@@ -1475,22 +1469,26 @@ class _SettingsPageState extends State<SettingsPage> {
             sliver: SliverList(
               delegate: SliverChildListDelegate.fixed([
                 Container(
-                  padding: const EdgeInsets.all(20),
+                  padding: const EdgeInsets.all(22),
                   decoration: BoxDecoration(
-                    color: CupertinoColors.white,
-                    borderRadius: BorderRadius.circular(26),
+                    gradient: const LinearGradient(
+                      colors: [AppPalette.blush, CupertinoColors.white],
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                    ),
+                    borderRadius: BorderRadius.circular(30),
                     border: Border.all(color: AppPalette.line),
                   ),
                   child: Row(
                     children: [
                       Container(
-                        width: 72,
-                        height: 72,
+                        width: 84,
+                        height: 84,
                         decoration: BoxDecoration(
                           color: AppPalette.ivory,
-                          borderRadius: BorderRadius.circular(24),
+                          borderRadius: BorderRadius.circular(28),
                         ),
-                        padding: const EdgeInsets.all(12),
+                        padding: const EdgeInsets.all(14),
                         child: Image.asset(
                           'assets/icon/app-icon-preview-512.png',
                           fit: BoxFit.contain,
@@ -1504,16 +1502,25 @@ class _SettingsPageState extends State<SettingsPage> {
                             Text(
                               state.releaseInfo.appName,
                               style: const TextStyle(
-                                fontSize: 24,
+                                fontSize: 28,
                                 fontWeight: FontWeight.w700,
                                 color: AppPalette.ink,
                               ),
                             ),
-                            const SizedBox(height: 4),
+                            const SizedBox(height: 6),
                             Text(
-                              '正式版 MVP · 本地经营工具 · v$versionLabel',
+                              '版本 $versionLabel',
                               style: const TextStyle(
-                                fontSize: 14,
+                                fontSize: 15,
+                                height: 1.45,
+                                color: AppPalette.softInk,
+                              ),
+                            ),
+                            const SizedBox(height: 10),
+                            const Text(
+                              '管理预约、回访和客户资料',
+                              style: TextStyle(
+                                fontSize: 15,
                                 height: 1.45,
                                 color: AppPalette.softInk,
                               ),
@@ -1525,102 +1532,129 @@ class _SettingsPageState extends State<SettingsPage> {
                   ),
                 ),
                 const SizedBox(height: 20),
-                CupertinoListSection.insetGrouped(
-                  backgroundColor: AppPalette.transparent,
+                Container(
+                  padding: const EdgeInsets.all(22),
                   decoration: BoxDecoration(
                     color: CupertinoColors.white,
-                    borderRadius: BorderRadius.circular(20),
+                    borderRadius: BorderRadius.circular(30),
+                    border: Border.all(color: AppPalette.line),
                   ),
-                  children: [
-                    CupertinoListTile(
-                      title: const Text('通知提醒'),
-                      subtitle: const Text('预约前、回访到期、卡项到期前自动提醒'),
-                      leading: const Icon(CupertinoIcons.bell),
-                      trailing: CupertinoSwitch(
-                        value: state.notificationsEnabled,
-                        onChanged: _switchBusy
-                            ? null
-                            : (value) async {
-                                final navigator = Navigator.of(context);
-                                setState(() => _switchBusy = true);
-                                final granted =
-                                    await state.setNotificationsEnabled(value);
-                                if (!mounted) {
-                                  return;
-                                }
-                                setState(() => _switchBusy = false);
-                                if (value && !granted) {
-                                  await showInfoDialog(
-                                    navigator.context,
-                                    title: '未获得通知权限',
-                                    message: '请在系统设置中允许通知，才能收到预约与回访提醒。',
-                                  );
-                                }
-                              },
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const SectionHeader(title: '数据概览'),
+                      const SizedBox(height: 16),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: SettingsStatCard(
+                              label: '客户',
+                              value: '${state.customers.length}',
+                              icon: CupertinoIcons.person_2_fill,
+                              tint: AppPalette.coral,
+                              background: AppPalette.roseMist,
+                            ),
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: SettingsStatCard(
+                              label: '预约',
+                              value: '${state.appointments.length}',
+                              icon: CupertinoIcons.calendar_today,
+                              tint: AppPalette.gold,
+                              background: AppPalette.ivory,
+                            ),
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: SettingsStatCard(
+                              label: '回访',
+                              value: '${state.followUps.length}',
+                              icon: CupertinoIcons.chat_bubble_2_fill,
+                              tint: AppPalette.jade,
+                              background: AppPalette.roseMist,
+                            ),
+                          ),
+                        ],
                       ),
-                    ),
-                    CupertinoListTile(
-                      title: const Text('当前数据'),
-                      subtitle: Text(
-                        '客户 ${state.customers.length} 位，预约 ${state.appointments.length} 条，回访 ${state.followUps.length} 条',
+                      const SizedBox(height: 16),
+                      const SettingsInfoCard(
+                        icon: CupertinoIcons.lock_shield_fill,
+                        title: '数据存储',
+                        message: '当前数据保存在本机，重启 App 后会继续保留。',
                       ),
-                      leading: const Icon(CupertinoIcons.chart_bar_alt_fill),
-                    ),
-                    CupertinoListTile(
-                      title: const Text('数据存储'),
-                      subtitle: Text(
-                        state.isDemoData
-                            ? '当前带演示数据，可直接体验，也可清空后录入真实客户'
-                            : '当前数据已持久化到本机，重启 App 后会继续保留',
-                      ),
-                      leading: const Icon(CupertinoIcons.lock_shield),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
-                const SizedBox(height: 14),
-                CupertinoListSection.insetGrouped(
-                  backgroundColor: AppPalette.transparent,
+                const SizedBox(height: 16),
+                Container(
+                  padding: const EdgeInsets.all(22),
                   decoration: BoxDecoration(
                     color: CupertinoColors.white,
-                    borderRadius: BorderRadius.circular(20),
+                    borderRadius: BorderRadius.circular(30),
+                    border: Border.all(color: AppPalette.line),
                   ),
-                  children: [
-                    CupertinoListTile(
-                      title: const Text('重置为演示数据'),
-                      subtitle: const Text('恢复默认示例客户、预约和回访任务'),
-                      leading: const Icon(CupertinoIcons.arrow_counterclockwise),
-                      trailing: const Icon(CupertinoIcons.chevron_forward, size: 18),
-                      onTap: () async {
-                        final confirmed = await showConfirmDialog(
-                          context,
-                          title: '重置演示数据',
-                          message: '这会覆盖当前已有数据，恢复到默认演示状态。',
-                          confirmLabel: '重置',
-                        );
-                        if (confirmed) {
-                          state.resetDemoData();
-                        }
-                      },
-                    ),
-                    CupertinoListTile(
-                      title: const Text('清空所有数据'),
-                      subtitle: const Text('保留服务模板，删除客户、预约、回访记录'),
-                      leading: const Icon(CupertinoIcons.delete),
-                      trailing: const Icon(CupertinoIcons.chevron_forward, size: 18),
-                      onTap: () async {
-                        final confirmed = await showConfirmDialog(
-                          context,
-                          title: '清空所有数据',
-                          message: '这个操作不可撤销，适合从演示切到正式使用前执行。',
-                          confirmLabel: '清空',
-                          destructive: true,
-                        );
-                        if (confirmed) {
-                          state.clearAllData();
-                        }
-                      },
-                    ),
-                  ],
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const SectionHeader(title: '提醒与数据'),
+                      const SizedBox(height: 16),
+                      SettingsActionTile(
+                        icon: CupertinoIcons.bell_fill,
+                        iconTint: AppPalette.coral,
+                        iconBackground: AppPalette.roseMist,
+                        title: '通知提醒',
+                        subtitle: '预约前、回访到期、卡项到期前自动提醒',
+                        trailing: CupertinoSwitch(
+                          value: state.notificationsEnabled,
+                          onChanged: _switchBusy
+                              ? null
+                              : (value) async {
+                                  final navigator = Navigator.of(context);
+                                  setState(() => _switchBusy = true);
+                                  final granted =
+                                      await state.setNotificationsEnabled(value);
+                                  if (!mounted) {
+                                    return;
+                                  }
+                                  setState(() => _switchBusy = false);
+                                  if (value && !granted) {
+                                    await showInfoDialog(
+                                      navigator.context,
+                                      title: '未获得通知权限',
+                                      message: '请在系统设置中允许通知，才能收到预约与回访提醒。',
+                                    );
+                                  }
+                                },
+                        ),
+                      ),
+                      const SizedBox(height: 14),
+                      SettingsActionTile(
+                        icon: CupertinoIcons.delete_solid,
+                        iconTint: AppPalette.coral,
+                        iconBackground: AppPalette.alertMist,
+                        title: '清空所有数据',
+                        subtitle: '保留服务模板，删除客户、预约、回访记录',
+                        trailing: const Icon(
+                          CupertinoIcons.chevron_forward,
+                          size: 18,
+                          color: AppPalette.softInk,
+                        ),
+                        onTap: () async {
+                          final confirmed = await showConfirmDialog(
+                            context,
+                            title: '清空所有数据',
+                            message: '这个操作不可撤销。',
+                            confirmLabel: '清空',
+                            destructive: true,
+                          );
+                          if (confirmed) {
+                            state.clearAllData();
+                          }
+                        },
+                      ),
+                    ],
+                  ),
                 ),
               ]),
             ),
@@ -4101,6 +4135,206 @@ class StatBadge extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class SettingsStatCard extends StatelessWidget {
+  const SettingsStatCard({
+    super.key,
+    required this.label,
+    required this.value,
+    required this.icon,
+    required this.tint,
+    required this.background,
+  });
+
+  final String label;
+  final String value;
+  final IconData icon;
+  final Color tint;
+  final Color background;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: background,
+        borderRadius: BorderRadius.circular(22),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            width: 34,
+            height: 34,
+            decoration: BoxDecoration(
+              color: CupertinoColors.white.withValues(alpha: 0.88),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            alignment: Alignment.center,
+            child: Icon(icon, size: 18, color: tint),
+          ),
+          const SizedBox(height: 18),
+          Text(
+            value,
+            style: const TextStyle(
+              fontSize: 28,
+              fontWeight: FontWeight.w700,
+              color: AppPalette.ink,
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            label,
+            style: const TextStyle(
+              fontSize: 14,
+              color: AppPalette.softInk,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class SettingsInfoCard extends StatelessWidget {
+  const SettingsInfoCard({
+    super.key,
+    required this.icon,
+    required this.title,
+    required this.message,
+  });
+
+  final IconData icon;
+  final String title;
+  final String message;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(18),
+      decoration: BoxDecoration(
+        color: AppPalette.ivory,
+        borderRadius: BorderRadius.circular(24),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            width: 42,
+            height: 42,
+            decoration: BoxDecoration(
+              color: CupertinoColors.white,
+              borderRadius: BorderRadius.circular(16),
+            ),
+            alignment: Alignment.center,
+            child: Icon(icon, size: 22, color: AppPalette.ink),
+          ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: const TextStyle(
+                    fontSize: 17,
+                    fontWeight: FontWeight.w700,
+                    color: AppPalette.ink,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  message,
+                  style: const TextStyle(
+                    fontSize: 15,
+                    height: 1.5,
+                    color: AppPalette.softInk,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class SettingsActionTile extends StatelessWidget {
+  const SettingsActionTile({
+    super.key,
+    required this.icon,
+    required this.iconTint,
+    required this.iconBackground,
+    required this.title,
+    required this.subtitle,
+    required this.trailing,
+    this.onTap,
+  });
+
+  final IconData icon;
+  final Color iconTint;
+  final Color iconBackground;
+  final String title;
+  final String subtitle;
+  final Widget trailing;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.all(18),
+        decoration: BoxDecoration(
+          color: AppPalette.ivory,
+          borderRadius: BorderRadius.circular(24),
+        ),
+        child: Row(
+          children: [
+            Container(
+              width: 48,
+              height: 48,
+              decoration: BoxDecoration(
+                color: iconBackground,
+                borderRadius: BorderRadius.circular(16),
+              ),
+              alignment: Alignment.center,
+              child: Icon(icon, size: 22, color: iconTint),
+            ),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: const TextStyle(
+                      fontSize: 17,
+                      fontWeight: FontWeight.w700,
+                      color: AppPalette.ink,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    subtitle,
+                    style: const TextStyle(
+                      fontSize: 14,
+                      height: 1.45,
+                      color: AppPalette.softInk,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 12),
+            trailing,
+          ],
+        ),
       ),
     );
   }
