@@ -1,1 +1,1 @@
-First release with client profiles, booking calendar, package cards, stored value, follow-up reminders, and today dashboard.
+Improved App Store information and clarified feature descriptions.

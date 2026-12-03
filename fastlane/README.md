@@ -31,6 +31,14 @@ Build the Flutter iOS app, upload metadata/screenshots/binary, then submit for r
 
 Upload metadata and screenshots only
 
+### ios submit_existing
+
+```sh
+[bundle exec] fastlane ios submit_existing
+```
+
+Submit the latest uploaded build for review without uploading assets again
+
 ----
 
 This README.md is auto-generated and will be re-generated every time [_fastlane_](https://fastlane.tools) is run.
